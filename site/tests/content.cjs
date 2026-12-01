@@ -7,5 +7,6 @@ ctx.location.hash='#/city/1';vm.runInContext('render()',ctx);for(const x of ['А
 ctx.location.hash='#/donate/2';vm.runInContext('render()',ctx);assert(!app.innerHTML.includes('href="https://qr.nspk.ru/'));
 ctx.location.hash='#/about';vm.runInContext('render()',ctx);for(const x of ['about-intro-grid','about-pastors','purpose-grid','vision-card','mission-card','about-values','Место любви','Место вдохновения','Место роста','Проповедовать послание веры'])assert(app.innerHTML.includes(x),x);
 const shell=fs.readFileSync(require('path').join(__dirname,'../shell.html'),'utf8');
-for(const bad of ['✳','✴','↗','▶'])assert(!shell.includes(bad)&&!app.innerHTML.includes(bad),'Emoji symbol found: '+bad);
+ctx.location.hash='#/';vm.runInContext('render()',ctx);assert(app.innerHTML.includes('href="#/about">Узнать нас ближе</a>')&&!app.innerHTML.includes('class="textlink" href="#/about"'),'Узнать нас ближе must be a button');
+for(const route of ['','locations','city/0','city/1','city/2','about','beliefs','courses','course/0','events','sermons','resources','children/0','children/1','donate','donate/0','donate/1','donate/2','donate/3','question/1/team','privacy','legal']){ctx.location.hash='#/'+route;vm.runInContext('render()',ctx);for(const bad of ['✳','✴','↗','▶','icon-ne','11.8 4.2','M14 42L42 14'])assert(!shell.includes(bad)&&!app.innerHTML.includes(bad),'Forbidden symbol/arrow on '+(route||'home')+': '+bad)}
 console.log('Content and donation routing checks passed');
