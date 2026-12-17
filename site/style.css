@@ -262,9 +262,11 @@ header .mobile:hover{color:#e86b38}
 .value-icon svg{width:52px;height:52px;display:block;flex-shrink:0}
 .value-card:nth-child(2) .value-icon{color:#ffeddf}
 .value-card:nth-child(3) .value-icon{color:#e26d3e}
-.icon-ne{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex-shrink:0}
-.button span{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-.round .icon-ne{width:26px;height:26px}
+.icon-check{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.14em;flex-shrink:0}
+.icon-chevron{width:11px;height:11px;display:inline-block;vertical-align:middle;margin-left:3px}
+.button{justify-content:center;text-align:center;gap:10px;padding:16px 28px}
+.welcome .button{margin-top:12px}
+.footer-top .button{flex-shrink:0;align-self:center}
 .textlink{display:inline-flex;align-items:center;gap:6px}
 .footer-links a{display:inline-flex;align-items:center;gap:5px;width:fit-content}
 .menu-close{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
@@ -272,6 +274,33 @@ header .mobile:hover{color:#e86b38}
 .icon-close{width:15px;height:15px;display:block}
 .hero-video-thumb .play{padding-left:0}
 .hero-video-thumb .play svg{width:13px;height:13px;display:block;margin-left:1px}
+
+/* ---- Larger, clearer desktop typography on photos & comfortable header ---- */
+html{scroll-padding-top:80px}
+header{height:80px;min-height:80px}
+header .brand-logo{width:136px}
+header nav{font-size:11.5px;letter-spacing:1.2px}
+header nav .dropdown>a{display:inline-flex;align-items:center;gap:2px}
+.account-link,header .mobile{font-size:11.5px;letter-spacing:1.2px}
+.menu-overlay{inset:80px 0 0}
+.hero{min-height:clamp(660px,80vh,860px)}
+.hero:after{background:linear-gradient(90deg,rgba(12,17,23,.90) 0%,rgba(15,21,28,.75) 45%,rgba(16,22,28,.22) 100%)}
+.hero-inner{max-width:840px;padding:100px 4.5% 136px}
+.hero .eyebrow.dot{font-size:12px;letter-spacing:2.4px}
+.hero h1{font-size:clamp(58px,6.2vw,96px);margin:22px 0 22px;max-width:760px}
+.hero-subtitle{font-size:clamp(24px,2.5vw,34px);line-height:1.22;margin:0 0 18px;max-width:660px}
+.hero-copy{color:rgba(255,255,255,.94);font-size:clamp(17px,1.35vw,20px);line-height:1.62;max-width:650px;margin:0 0 28px;text-shadow:0 1px 10px rgba(0,0,0,.22)}
+.find-location{font-size:16px;gap:10px;padding-bottom:6px;margin-bottom:30px}
+.find-location svg{width:20px;height:20px}
+.hero-select{max-width:500px}
+.hero-select select{height:60px;font-size:17px}
+.hero-video{padding:10px 22px 10px 10px;gap:16px}
+.hero-video-thumb{width:124px;height:72px}
+.hero-video-text small{font-size:11px;color:rgba(255,255,255,.86)}
+.hero-video-text strong{font-size:17px}
+.pastor-portrait figcaption{padding:64px 28px 26px;background:linear-gradient(transparent,rgba(24,18,14,.88));gap:3px}
+.pastor-portrait figcaption strong{font-size:clamp(20px,1.6vw,24px);font-weight:700;line-height:1.25}
+.pastor-portrait figcaption span{font-size:15px;color:#f3e8de}
 
 .about-overview{padding-bottom:76px}
 .about-intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:76px}
@@ -305,9 +334,23 @@ header .mobile:hover{color:#e86b38}
   .purpose-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
+  header{height:auto;min-height:76px}
+  .menu-overlay{inset:76px 0 0}
+  .hero-inner{padding:72px 6% 154px;max-width:100%}
+  .hero .eyebrow.dot{font-size:10.5px}
+  .hero h1{font-size:clamp(42px,10vw,62px)}
+  .hero-subtitle{font-size:20px}
+  .hero-copy{font-size:15px}
+  .find-location{font-size:14px}
+  .hero-video{padding:8px 16px 8px 8px;gap:12px}
+  .hero-video-thumb{width:88px;height:54px}
+  .hero-video-text small{font-size:9.5px}
+  .hero-video-text strong{font-size:14px}
+  .pastor-portrait figcaption{padding:48px 20px 20px}
+  .pastor-portrait figcaption strong{font-size:18px}
+  .pastor-portrait figcaption span{font-size:13px}
   .value-icon{height:72px}
   .value-icon svg{width:46px;height:46px}
-  .round .icon-ne{width:20px;height:20px}
   .about-overview{padding-bottom:54px}
   .about-intro-card{padding:24px;border-radius:22px}
   .about-pastors{grid-template-columns:minmax(0,1fr);gap:28px}

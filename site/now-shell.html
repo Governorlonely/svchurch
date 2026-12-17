@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Сила Воскресения · Сейчас в церкви</title>
+  <link rel="stylesheet" href="now.css?v=now1">
+</head>
+<body>
+  <div class="now-ambient" aria-hidden="true"></div>
+
+  <header class="now-topbar">
+    <div class="now-topbar-inner">
+      <div class="now-brand">
+        <img class="now-logo" src="assets/logo.png" alt="Сила Воскресения — христианская церковь г. Казань">
+      </div>
+      <span class="now-campus-pill"><i aria-hidden="true"></i>Казань</span>
+    </div>
+  </header>
+
+  <main class="now-shell" id="now-main">
+    <section class="now-hero">
+      <span class="now-eyebrow">СИЛА ВОСКРЕСЕНИЯ · КАЗАНЬ</span>
+      <h1>Рады, что ты <em>с нами!</em></h1>
+      <p>Здесь можно познакомиться с нами, поделиться молитвенной просьбой и узнать, как стать частью жизни церкви.</p>
+    </section>
+
+    <button class="now-row-card now-new-card" type="button" onclick="openSheet('new','hub')">
+      <span class="now-circle-icon sky" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="8" r="3.4"/><path d="M4.2 19.4c.7-3.4 3.1-5.2 6.3-5.2s5.6 1.8 6.3 5.2"/><path d="M18.5 8.2v5.2M15.9 10.8h5.2"/></svg>
+      </span>
+      <span class="now-row-body">
+        <strong>Ты у нас впервые?</strong>
+        <span>Расскажи немного о себе — мы будем рады ответить на твои вопросы</span>
+      </span>
+      <span class="now-chevron" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      </span>
+    </button>
+
+    <section class="now-feature-card" aria-labelledby="meet-heading">
+      <div class="now-feature-label">ЗНАКОМСТВО</div>
+      <div class="now-slide">
+        <div class="now-slide-content">
+          <span class="now-slide-tag">ВСТРЕЧА ДЛЯ НОВЫХ ГОСТЕЙ</span>
+          <strong class="now-slide-title">Давайте знакомиться</strong>
+          <span class="now-slide-note">Дата и место ближайшей встречи скоро появятся</span>
+        </div>
+      </div>
+      <div class="now-feature-body">
+        <h2 id="meet-heading">Давайте знакомиться</h2>
+        <p>Приходи на встречу для новых гостей. Оставь свои контакты — и мы напишем тебе, как только станут известны дата и место.</p>
+        <button class="now-pill-btn light" type="button" onclick="openSheet('meet','hub')">Узнать о встрече</button>
+      </div>
+    </section>
+
+    <section class="now-next-section" aria-labelledby="steps-heading">
+      <div class="now-section-intro">
+        <h2 id="steps-heading">Найти свой следующий шаг</h2>
+        <p>Молитва, знакомство с верой, богослужения, события и пожертвования.</p>
+      </div>
+      <button class="now-row-card now-steps-trigger" type="button" onclick="openSheet('steps','hub')">
+        <span class="now-list-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.4" fill="currentColor" stroke="none"/><path d="M9.5 7h10M9.5 12h10M9.5 17h10"/></svg>
+        </span>
+        <span class="now-row-body">
+          <strong>Найти свой следующий шаг</strong>
+          <span>Открыть все варианты участия и связи</span>
+        </span>
+        <span class="now-chevron" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+        </span>
+      </button>
+    </section>
+
+    <section class="now-socials" aria-labelledby="socials-heading">
+      <h2 id="socials-heading">Наши социальные сети</h2>
+      <div class="now-social-list">
+        <a class="now-social-chip" href="https://vk.ru/svchurch" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a class="now-social-chip" href="https://max.ru/join/eJNuptBO5_vV8uZXIui1ZoSwsvQ7LwKe2GDDfEVkF1A" target="_blank" rel="noopener noreferrer">MAX</a>
+        <a class="now-social-chip" href="https://t.me/svchurchkazan" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a class="now-social-chip" href="https://rutube.ru/channel/76571906/" target="_blank" rel="noopener noreferrer">Rutube</a>
+        <a class="now-social-chip" href="https://www.youtube.com/channel/UCNl_qndWWCwbVViJs8qrhLw" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </section>
+
+    <footer class="now-footer">
+      <span>© 2026 · Церковь «Сила Воскресения», г. Казань</span>
+    </footer>
+  </main>
+
+  <div class="now-modal-backdrop" id="now-modal" aria-hidden="true" onclick="if(event.target===this)closeSheet()">
+    <div class="now-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="now-sheet-bar">
+        <button class="now-sheet-back" id="sheet-back" type="button" onclick="backToSteps()">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+          <span>Все шаги</span>
+        </button>
+        <button class="now-sheet-close" type="button" aria-label="Закрыть" onclick="closeSheet()">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div class="now-sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <script src="now.js?v=now1"></script>
+</body>
+</html>
