@@ -1,0 +1,973 @@
+@font-face {
+  font-family: 'Actay Wide';
+  src: url('assets/fonts/ActayWide-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Church Helvetica Bold';
+  src: url('assets/fonts/helvetica_boldcyrusbyme.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #14110f;
+  color: #f6f2ec;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea, a {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+.now-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(640px 420px at 50% -6%, rgba(232, 107, 56, 0.24), transparent 68%),
+    radial-gradient(540px 420px at 85% 32%, rgba(196, 125, 72, 0.10), transparent 70%);
+}
+
+.now-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(20, 17, 15, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.now-topbar-inner {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.now-logo {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+
+.now-campus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #efe7dd;
+}
+
+.now-campus-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ee723b;
+  box-shadow: 0 0 8px rgba(238, 114, 59, 0.8);
+}
+
+.now-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.now-hero {
+  padding: 8px 2px 6px;
+}
+
+.now-eyebrow {
+  display: inline-block;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ee7b47;
+  margin-bottom: 12px;
+}
+
+.now-hero h1,
+.now-feature-body h2,
+.now-section-intro h2,
+.now-socials h2,
+.now-sheet-header h2,
+.service-section h3 {
+  font-family: 'Actay Wide', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.now-hero h1 {
+  font-size: clamp(32px, 6.5vw, 44px);
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.now-hero h1 em {
+  font-style: normal;
+  color: #f27a44;
+}
+
+.now-hero p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(246, 242, 236, 0.82);
+}
+
+/* Interactive row cards (Life.Church Now style) */
+.now-row-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(145deg, rgba(42, 36, 32, 0.96), rgba(30, 25, 22, 0.96));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.now-row-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(242, 122, 68, 0.48);
+  background: linear-gradient(145deg, rgba(49, 42, 37, 0.98), rgba(35, 29, 25, 0.98));
+}
+
+.now-new-card {
+  border-color: rgba(110, 198, 223, 0.28);
+  background: linear-gradient(145deg, rgba(38, 43, 48, 0.95), rgba(29, 26, 24, 0.96));
+}
+
+.now-circle-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.now-circle-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.now-circle-icon.sky { background: #63bfdb; }
+.now-circle-icon.amber { background: #efb343; }
+.now-circle-icon.terracotta { background: #e46b39; }
+.now-circle-icon.coral { background: #d85746; }
+.now-circle-icon.sage { background: #499883; }
+.now-circle-icon.espresso { background: #4b4037; }
+
+.now-list-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #f6f2ec;
+}
+
+.now-list-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.now-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.now-row-body strong {
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.now-row-body span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(246, 242, 236, 0.72);
+}
+
+.now-chevron {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.55);
+  display: inline-flex;
+}
+
+.now-chevron svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Featured Card ("Давайте знакомиться" / Get Connected style) */
+.now-feature-card {
+  border-radius: 22px;
+  background: #211c18;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.now-feature-label {
+  padding: 15px 20px 12px;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #f3ece3;
+}
+
+.now-slide {
+  position: relative;
+  margin: 0 14px;
+  border-radius: 14px;
+  min-height: 210px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 22px;
+  background:
+    linear-gradient(180deg, rgba(20, 15, 12, 0.25) 0%, rgba(22, 15, 11, 0.86) 100%),
+    url('assets/hero-church.jpg') center 45% / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.now-slide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.now-slide-tag {
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(232, 107, 56, 0.92);
+  color: #ffffff;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.now-slide-title {
+  font-family: 'Actay Wide', Helvetica, Arial, sans-serif;
+  font-size: clamp(23px, 4.6vw, 29px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.now-slide-note {
+  font-size: 13px;
+  color: rgba(255, 245, 236, 0.86);
+}
+
+.now-feature-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.now-feature-body h2 {
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.now-feature-body p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(246, 242, 236, 0.76);
+}
+
+.now-pill-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.now-pill-btn.light {
+  background: #f8f5f0;
+  color: #1f1a16;
+}
+
+.now-pill-btn.light:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.now-pill-btn.accent {
+  background: #df5b26;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(223, 91, 38, 0.28);
+}
+
+.now-pill-btn.accent:hover {
+  background: #c94d1c;
+  transform: translateY(-1px);
+}
+
+.now-pill-btn.outline-dark {
+  background: transparent;
+  color: #2f2822;
+  border: 1px solid #cfc4b7;
+}
+
+.now-pill-btn.outline-dark:hover {
+  border-color: #df5b26;
+  color: #b44318;
+}
+
+/* Next Steps section */
+.now-next-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.now-section-intro h2 {
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.now-section-intro p {
+  margin: 0;
+  font-size: 14.5px;
+  color: rgba(246, 242, 236, 0.74);
+}
+
+/* Socials */
+.now-socials {
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.now-socials h2 {
+  font-size: 19px;
+  color: #ffffff;
+}
+
+.now-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.now-social-chip {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #f5efe8;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.now-social-chip:hover {
+  background: rgba(232, 107, 56, 0.22);
+  border-color: rgba(232, 107, 56, 0.65);
+  transform: translateY(-1px);
+}
+
+.now-footer {
+  padding-top: 12px;
+  font-size: 12px;
+  color: rgba(246, 242, 236, 0.45);
+  text-align: center;
+}
+
+/* Light Modal / Sheet System (matches Life.Church Now "New to Life.Church?" & "What's your next step?") */
+.now-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 8, 7, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.now-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.now-sheet {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  background: #f6f4f0;
+  color: #2c2621;
+  border-radius: 24px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(16px) scale(0.985);
+  transition: transform 0.22s ease;
+}
+
+.now-modal-backdrop.open .now-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.now-sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  background: #f6f4f0;
+  border-bottom: 1px solid rgba(60, 48, 38, 0.08);
+  flex-shrink: 0;
+}
+
+.now-sheet-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(48, 40, 34, 0.06);
+  color: #463c34;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 12.5px;
+}
+
+.now-sheet-back:hover {
+  background: rgba(48, 40, 34, 0.12);
+}
+
+.now-sheet-back.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.now-sheet-back svg,
+.now-sheet-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.now-sheet-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(48, 40, 34, 0.07);
+  color: #3a312b;
+  display: grid;
+  place-items: center;
+}
+
+.now-sheet-close:hover {
+  background: rgba(48, 40, 34, 0.14);
+}
+
+.now-sheet-body {
+  padding: 24px 24px 32px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.now-sheet-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.now-sheet-header .now-circle-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 16px;
+  box-shadow: 0 10px 24px rgba(45, 35, 25, 0.12);
+}
+
+.now-sheet-header .now-circle-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.now-sheet-header h2 {
+  font-size: clamp(24px, 4.8vw, 30px);
+  color: #241e19;
+  margin-bottom: 10px;
+}
+
+.now-sheet-header p {
+  margin: 0 auto;
+  max-width: 430px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #6b6057;
+}
+
+/* Stacked White Cards inside "Найти свой следующий шаг" */
+.step-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #e7e1d9;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(55, 42, 30, 0.05);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-1px);
+  border-color: #df8b66;
+  box-shadow: 0 8px 20px rgba(55, 42, 30, 0.09);
+}
+
+.step-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.step-card-text strong {
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.25;
+  color: #241e19;
+}
+
+.step-card-text span {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #6f645b;
+}
+
+.step-card .now-chevron {
+  color: #a19488;
+}
+
+/* Forms inside sheet */
+.now-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #e7e1d9;
+  box-shadow: 0 4px 16px rgba(55, 42, 30, 0.04);
+}
+
+.now-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.now-field-label {
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 12.5px;
+  color: #3a312b;
+}
+
+.now-field-label b {
+  color: #df5b26;
+  margin-right: 3px;
+}
+
+.now-field input,
+.now-field select,
+.now-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d7cec3;
+  background: #fcfbf9;
+  color: #241e19;
+  font-size: 15.5px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.now-field input:focus,
+.now-field select:focus,
+.now-field textarea:focus {
+  border-color: #df5b26;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(223, 91, 38, 0.14);
+}
+
+.now-field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.contact-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.method-option {
+  position: relative;
+}
+
+.method-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.method-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 10px;
+  border-radius: 10px;
+  border: 1px solid #d7cec3;
+  background: #fcfbf9;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #4a3f37;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.method-option input:checked + span {
+  border-color: #df5b26;
+  background: #fff3ec;
+  color: #c24616;
+  box-shadow: inset 0 0 0 1px #df5b26;
+}
+
+.method-option input:focus-visible + span {
+  outline: 2px solid #df5b26;
+  outline-offset: 2px;
+}
+
+.now-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #74685e;
+}
+
+.now-consent input {
+  margin-top: 2px;
+  accent-color: #df5b26;
+}
+
+.now-demo-note {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f5efe7;
+  color: #7d6b5b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Service info sheet ("Прийти на богослужение") */
+.service-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e7e1d9;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 4px 16px rgba(55, 42, 30, 0.04);
+}
+
+.service-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-section h3 {
+  font-size: 20px;
+  color: #241e19;
+}
+
+.service-section p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5b5048;
+}
+
+.service-meta-box {
+  background: #faf6f0;
+  border: 1px solid #eadfd2;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.service-meta-row small {
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #968271;
+}
+
+.service-meta-row strong {
+  font-size: 16px;
+  color: #241e19;
+}
+
+.service-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.service-times span {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dfd3c4;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #2f2721;
+}
+
+.service-divider {
+  border: 0;
+  border-top: 1px solid #ebe4db;
+  margin: 2px 0;
+}
+
+.kids-ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.kids-ages span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff3ec;
+  border: 1px solid #f2cdb9;
+  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #b44318;
+}
+
+.moms-room-note {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f5efe7;
+  font-size: 14px !important;
+  color: #54483e !important;
+}
+
+.give-box {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e7e1d9;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.give-box p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #5d524a;
+}
+
+.success-state {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e7e1d9;
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.success-check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e7f5ef;
+  color: #2f8568;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.success-check svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.success-state h3 {
+  font-family: 'Actay Wide', Helvetica, Arial, sans-serif;
+  font-size: 22px;
+  margin: 0;
+  color: #241e19;
+}
+
+.success-state p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #665b52;
+}
+
+@media (max-width: 640px) {
+  .now-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .now-sheet {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    transform: translateY(100%);
+  }
+  .now-sheet-body {
+    padding: 20px 18px 30px;
+  }
+  .now-form,
+  .service-card,
+  .give-box {
+    padding: 18px;
+  }
+}
