@@ -1,6 +1,7 @@
 """Build standalone offline-ready deliverables for the main site and /now page."""
 import base64
 import re
+import shutil
 from pathlib import Path
 
 site = Path(__file__).resolve().parent
@@ -50,9 +51,16 @@ inline_bundle(
     'now.js',
     [
         ('logo.png', 'image/png'),
-        ('hero-church.jpg', 'image/jpeg'),
+        ('welcome-slide.jpg', 'image/jpeg'),
         ('fonts/ActayWide-Bold.otf', 'font/otf'),
         ('fonts/helvetica_boldcyrusbyme.otf', 'font/otf'),
     ],
     (workspace / 'now' / 'index.html', site / 'now' / 'index.html'),
 )
+
+pdf_src = site / 'Politika-svchurch-Kazan.pdf'
+pdf_dst = workspace / 'Politika-svchurch-Kazan.pdf'
+if pdf_src.exists():
+    shutil.copyfile(pdf_src, pdf_dst)
+    print(f'Synced {pdf_dst.name} ({pdf_dst.stat().st_size:,} bytes).')
+
