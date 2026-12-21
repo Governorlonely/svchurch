@@ -38,7 +38,7 @@ const FORMS = {
     color: 'terracotta',
     icon: NOW_ICONS.meet,
     title: 'Welcome встреча',
-    subtitle: 'Ждём тебя на встрече для новых гостей 10 января в 14:00. Оставь контакты — мы напомним о встрече и подскажем, куда подойти.',
+    subtitle: 'Ждём тебя на встрече для новых гостей 10 января (вс) в 14:00 по адресу: ул. Академика Лаврентьева, 17Б, 3 этаж. Оставь контакты — мы напомним о встрече и подскажем, куда подойти.',
     textLabel: 'Комментарий или вопрос',
     textPlaceholder: 'Если хотите что-то уточнить (необязательно)',
     textRequired: false,
@@ -159,8 +159,8 @@ function renderFormView(key) {
         <textarea name="message" ${cfg.textRequired ? 'required' : ''} placeholder="${cfg.textPlaceholder}">${escapeAttr(savedMsg)}</textarea>
       </label>
       <label class="now-consent">
-        <input type="checkbox" required>
-        <span>Согласен(на) на обработку персональных данных для обратной связи от церкви.</span>
+        <input type="checkbox" name="consent" required oninvalid="this.setCustomValidity('Пожалуйста, подтвердите согласие на обработку персональных данных')" oninput="this.setCustomValidity('')">
+        <span><b>*</b>Даю согласие на обработку моих персональных данных. <a href="/Politika-svchurch-Kazan.pdf" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></span>
       </label>
       <button class="now-pill-btn accent" type="submit">${cfg.submitLabel}</button>
       <p class="now-demo-note">Демонстрационная форма. Автоматическая отправка заработает сразу после подключения сервиса приёма заявок.</p>
@@ -299,6 +299,11 @@ function closeSheet(skipHistory) {
 function submitNowForm(e, key) {
   e.preventDefault();
   const form = e.target;
+  const consent = form && form.querySelector ? form.querySelector('input[name="consent"]') : null;
+  if (!consent || !consent.checked) {
+    if (consent && consent.reportValidity) consent.reportValidity();
+    return;
+  }
   const data = new FormData(form);
   const method = data.get('method') || 'Telegram';
   if (draftState.message) draftState.message[key] = '';

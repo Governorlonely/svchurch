@@ -294,75 +294,15 @@ a {
   position: relative;
   margin: 0 14px;
   border-radius: 14px;
-  min-height: 210px;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 24px 22px;
-  background:
-    linear-gradient(180deg, rgba(20, 15, 12, 0.25) 0%, rgba(22, 15, 11, 0.86) 100%),
-    url('assets/hero-church.jpg') center 45% / cover no-repeat;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ece3d5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.now-slide-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.now-slide-tag {
-  align-self: flex-start;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(232, 107, 56, 0.92);
-  color: #ffffff;
-  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.now-slide-title {
-  font-family: 'Actay Wide', Helvetica, Arial, sans-serif;
-  font-size: clamp(23px, 4.6vw, 29px);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.now-slide-note {
-  font-size: 13px;
-  color: rgba(255, 245, 236, 0.86);
-}
-
-.now-slide-date {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 2px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-family: 'Church Helvetica Bold', Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  color: #ffffff;
-}
-
-.now-slide-date svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.now-slide-img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .now-feature-body {
@@ -491,10 +431,50 @@ a {
 }
 
 .now-footer {
-  padding-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(246, 242, 236, 0.52);
+}
+
+.now-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.now-legal p {
+  margin: 0;
+  color: inherit;
+}
+
+.now-legal a {
+  color: rgba(246, 242, 236, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.now-legal a:hover {
+  color: #ffffff;
+}
+
+.now-footer-links {
+  padding-top: 4px;
+}
+
+.now-footer-links a {
+  color: rgba(246, 242, 236, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 12px;
-  color: rgba(246, 242, 236, 0.45);
-  text-align: center;
+}
+
+.now-footer-links a:hover {
+  color: #ffffff;
 }
 
 /* Light Modal / Sheet System (matches Life.Church Now "New to Life.Church?" & "What's your next step?") */
@@ -788,14 +768,34 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 12px;
-  line-height: 1.45;
-  color: #74685e;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #5b5048;
+  cursor: pointer;
 }
 
 .now-consent input {
+  width: 18px;
+  height: 18px;
   margin-top: 2px;
+  flex-shrink: 0;
   accent-color: #df5b26;
+  cursor: pointer;
+}
+
+.now-consent b {
+  color: #d94f1e;
+  margin-right: 3px;
+}
+
+.now-consent a {
+  color: #c24616;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.now-consent a:hover {
+  color: #9e350d;
 }
 
 .now-demo-note {

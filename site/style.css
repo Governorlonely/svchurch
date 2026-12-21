@@ -368,3 +368,27 @@ header nav .dropdown>a{display:inline-flex;align-items:center;gap:2px}
   .purpose-card,.beliefs-cta{background:#faf7f1;-webkit-backdrop-filter:none;backdrop-filter:none}
   .mission-card{background:#f4e5d6}
 }
+
+/* Юридический блок в футере, страница политики ПДн и обязательное согласие в формах */
+.footer-org{border-top:1px solid #5a5047;padding:22px 0 18px;display:flex;flex-direction:column;gap:6px;color:#b8aa9e;font-size:11.5px;line-height:1.55}
+.footer-org p{margin:0;color:inherit;max-width:960px}
+.footer-org a{color:#e2d7cc;text-decoration:underline;text-underline-offset:2px}
+.footer-org a:hover{color:#fff}
+.legal{align-items:center;flex-wrap:wrap}
+.legal-links{display:flex;flex-wrap:wrap;gap:18px}
+.legal-links a{text-decoration:underline;text-underline-offset:3px}
+.legal-links a:hover{color:#fff}
+.check{font-size:12px;line-height:1.5;color:#5c524a;cursor:pointer}
+.check input{width:17px;height:17px;margin-top:2px;flex-shrink:0;accent-color:#d95723;cursor:pointer}
+.check b{color:#d94f1e;margin-right:3px}
+.check a{color:#b94518;text-decoration:underline;text-underline-offset:2px}
+.legal-doc a:not(.button){color:#b94518;text-decoration:underline;text-underline-offset:2px}
+.legal-card{padding:36px;border-radius:24px;background:rgba(255,255,255,.72);gap:14px}
+.legal-card h3{font-size:clamp(21px,2.2vw,28px);line-height:1.25}
+.legal-card .button{width:auto;margin-top:0}
+@media(max-width:760px){
+  .legal{align-items:flex-start}
+  .legal-links{flex-direction:column;gap:10px}
+  .legal-card{padding:24px}
+}
+
