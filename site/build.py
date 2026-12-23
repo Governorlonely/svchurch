@@ -1,4 +1,4 @@
-"""Build standalone offline-ready deliverables for the main site and /now page."""
+"""Build standalone offline-ready deliverables for the main site, /now (Kazan), and /yohc (Yoshkar-Ola)."""
 import base64
 import re
 import shutil
@@ -58,9 +58,21 @@ inline_bundle(
     (workspace / 'now' / 'index.html', site / 'now' / 'index.html'),
 )
 
-pdf_src = site / 'Politika-svchurch-Kazan.pdf'
-pdf_dst = workspace / 'Politika-svchurch-Kazan.pdf'
-if pdf_src.exists():
-    shutil.copyfile(pdf_src, pdf_dst)
-    print(f'Synced {pdf_dst.name} ({pdf_dst.stat().st_size:,} bytes).')
+inline_bundle(
+    'yohc-shell.html',
+    'now.css',
+    'yohc.js',
+    [
+        ('welcome-slide-yola.jpg', 'image/jpeg'),
+        ('fonts/ActayWide-Bold.otf', 'font/otf'),
+        ('fonts/helvetica_boldcyrusbyme.otf', 'font/otf'),
+    ],
+    (workspace / 'yohc' / 'index.html', site / 'yohc' / 'index.html'),
+)
 
+for pdf_name in ('Politika-svchurch-Kazan.pdf', 'Politika-YOHC.pdf'):
+    pdf_src = site / pdf_name
+    pdf_dst = workspace / pdf_name
+    if pdf_src.exists():
+        shutil.copyfile(pdf_src, pdf_dst)
+        print(f'Synced {pdf_dst.name} ({pdf_dst.stat().st_size:,} bytes).')
