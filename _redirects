@@ -1,3 +1,13 @@
+/now/yohc        /yohc/index.html 200
+/now/yohc/       /yohc/index.html 200
+/now/yola        /yohc/index.html 200
+/now/yola/       /yohc/index.html 200
+/yohc            /yohc/index.html 200
+/yohc/           /yohc/index.html 200
+/yohc.html       /yohc/index.html 200
+/yola            /yohc/index.html 200
+/yola/           /yohc/index.html 200
+/yola.html       /yohc/index.html 200
 /now             /now/index.html  200
 /now/            /now/index.html  200
 /now.html        /now/index.html  200
